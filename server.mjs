@@ -5,10 +5,20 @@ import {fileURLToPath} from 'node:url'
 import {VERSION,dayKey,makeOrder} from './src/data.js'
 import {unpack,pack} from './src/world.js'
 import {replay,compare} from './src/sim.js'
+import {findLevel,dispatchOrder} from './src/campaign.js'
+import {REVISION} from './src/mission.js'
 const root=dirname(fileURLToPath(import.meta.url))
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.webp':'image/webp','.txt':'text/plain; charset=utf-8'}
 export function verifyTicket(ticket){
  const {version,mode,date,metric,entries}=ticket
+ if(mode==='campaign'||mode==='dispatch'){
+  if(version!==VERSION||ticket.revision!==REVISION||metric!=='stars'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>dayKey()||date<'2020-01-01'||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('无效的战役版本或日期')
+  const o=mode==='dispatch'?dispatchOrder(date):findLevel(ticket.level)
+  if(!o||o.level!==ticket.level||!Array.isArray(entries)||entries.length>o.w*o.h)throw Error('未知关卡')
+  const a=unpack(o,entries),r=replay(o,a)
+  if(!r.pass)throw Error('未完成指定交付')
+  return {...r,level:o.level,key:o.id,version,mode,metric,date,entries:pack(a),at:Date.now()}
+ }
  if(version!==VERSION||!['daily','limit'].includes(mode))throw Error('规则版本或模式无效')
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||date>dayKey()||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date)throw Error('日期无效')
  if(mode==='limit'&&!['cost','area','time'].includes(metric))throw Error('排行类型无效')

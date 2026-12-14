@@ -1,0 +1,613 @@
+{
+  "revision": "revival-1",
+  "total": 66,
+  "main": 60,
+  "secret": 6,
+  "threeStars": 66,
+  "alternates": 66,
+  "byTier": [
+    11,
+    23,
+    16,
+    9,
+    7
+  ],
+  "duplicates": 0,
+  "similar": [],
+  "checks": [
+    {
+      "id": "01-01",
+      "fingerprint": "8615b9972205803459bf76397aa5206baece2d96ac54973a9883c054a9d6468d",
+      "stars": 3,
+      "units": 3,
+      "ticks": 202,
+      "cost": 285,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-02",
+      "fingerprint": "3de4a092a83081d524fec422d4c53f95f8b01011c53eaaee3436d3336c565c0c",
+      "stars": 3,
+      "units": 3,
+      "ticks": 211,
+      "cost": 290,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-03",
+      "fingerprint": "0f0c286076d1206d53540101dacfc9924a84693e73be91a2c8cd0a4d9def9333",
+      "stars": 3,
+      "units": 2,
+      "ticks": 216,
+      "cost": 285,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-04",
+      "fingerprint": "82dbf9a5a652e5bfd8e4d1a7e71699cbc6833047026c768bfdc942aa27db0771",
+      "stars": 3,
+      "units": 5,
+      "ticks": 349,
+      "cost": 350,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-05",
+      "fingerprint": "081e80b6ffc304b0b84f2267390a3d24d873f577e79e8f44b3b83f083b6d0c79",
+      "stars": 3,
+      "units": 4,
+      "ticks": 320,
+      "cost": 390,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-06",
+      "fingerprint": "b498bd80e2297588f163a8bd2a7fb10d9c1ccea6fe8c8414c74bf48db21f1f91",
+      "stars": 3,
+      "units": 5,
+      "ticks": 358,
+      "cost": 380,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-07",
+      "fingerprint": "6b6b393f12f9a30118618f30bfc84239489f406deae1dec7069b821a61ff2a0f",
+      "stars": 3,
+      "units": 7,
+      "ticks": 291,
+      "cost": 620,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-08",
+      "fingerprint": "e53487056fda418a14087a52786fa3b25961beabc6d157396c5baf5c5415402c",
+      "stars": 3,
+      "units": 6,
+      "ticks": 364,
+      "cost": 330,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-09",
+      "fingerprint": "01471257b5d52071bada45c21417ec2d5db79d09c3ae7b47c4420f176044656a",
+      "stars": 3,
+      "units": 9,
+      "ticks": 744,
+      "cost": 415,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-10",
+      "fingerprint": "1e38b70d71382d054782da2a948e7456bd355d3c81c86cb13403150267ea68dc",
+      "stars": 3,
+      "units": 11,
+      "ticks": 442,
+      "cost": 700,
+      "alternateStars": 3
+    },
+    {
+      "id": "01-X",
+      "fingerprint": "1368329c3dee8badf5b80f2594534a65b3c0f4496b122a115819f9fb6c6ff7f7",
+      "stars": 3,
+      "units": 6,
+      "ticks": 369,
+      "cost": 375,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-01",
+      "fingerprint": "87bd01642024ed864449c919f1d770593a71c153a75ed8b6384e213a1616ca47",
+      "stars": 3,
+      "units": 4,
+      "ticks": 318,
+      "cost": 370,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-02",
+      "fingerprint": "823d042cc28b9ae3912838edebd3ee8720f43d60a173b50a4bd5e9a576cd4ed2",
+      "stars": 3,
+      "units": 4,
+      "ticks": 298,
+      "cost": 360,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-03",
+      "fingerprint": "85177bb23c201259659c06c132c4cf2e9f646246651bc17822dc427ca26a1f2d",
+      "stars": 3,
+      "units": 7,
+      "ticks": 447,
+      "cost": 570,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-04",
+      "fingerprint": "386e7fb82a13fc525ed4543eeeb3b71f007754f647a76183a5700d72b3c24797",
+      "stars": 3,
+      "units": 6,
+      "ticks": 404,
+      "cost": 460,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-05",
+      "fingerprint": "fdf7d9fe99ba06c7eb69d8301be87082d974838052cda7682f7742ba82fe70a1",
+      "stars": 3,
+      "units": 14,
+      "ticks": 823,
+      "cost": 590,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-06",
+      "fingerprint": "2e2f2f0e8d7f8a98b16134ce82f1a3e1ee8dccb173f438aca989b226ef5ab3fc",
+      "stars": 3,
+      "units": 5,
+      "ticks": 364,
+      "cost": 350,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-07",
+      "fingerprint": "b1d07badfb85a481ec155f1c3780063948f64716d9623bf7f3f1e723e97a71b5",
+      "stars": 3,
+      "units": 9,
+      "ticks": 885,
+      "cost": 490,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-08",
+      "fingerprint": "e345c0b7561d6ab285a9b5aab0e591dda3beb98664110420594d6f2680a4da30",
+      "stars": 3,
+      "units": 9,
+      "ticks": 349,
+      "cost": 820,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-09",
+      "fingerprint": "1e184f3df214d5cd985adf9c0a72a4b5936a1572926531bc4a9a60f4b6763ba5",
+      "stars": 3,
+      "units": 9,
+      "ticks": 471,
+      "cost": 480,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-10",
+      "fingerprint": "f26133d4052d0eb9aa26d5f08577e61ae8a7c0755d894bf279a65bdd2633ae7a",
+      "stars": 3,
+      "units": 20,
+      "ticks": 843,
+      "cost": 1025,
+      "alternateStars": 3
+    },
+    {
+      "id": "02-X",
+      "fingerprint": "4aa9d1beea3124ca0973d9b420db5a5ed373876554377ff5a6772df68c3a9f87",
+      "stars": 3,
+      "units": 6,
+      "ticks": 359,
+      "cost": 540,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-01",
+      "fingerprint": "e509de9ef96944f9c87f74ca9ad11202e176843337c7631ae472a61769b48089",
+      "stars": 3,
+      "units": 5,
+      "ticks": 376,
+      "cost": 415,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-02",
+      "fingerprint": "d15e8a2144e7e0f0af755f4ebad08baa7885aa746f1dfd6e7e6862e68f8500c4",
+      "stars": 3,
+      "units": 5,
+      "ticks": 340,
+      "cost": 365,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-03",
+      "fingerprint": "1e25106725385393114985112b8b8323aace171cedf35e8075f680b6fc24247b",
+      "stars": 3,
+      "units": 5,
+      "ticks": 389,
+      "cost": 445,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-04",
+      "fingerprint": "f3edd1596bce415bd81f685be875af85f459160b94522b4a5e8e0b21e36113d7",
+      "stars": 3,
+      "units": 9,
+      "ticks": 481,
+      "cost": 475,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-05",
+      "fingerprint": "5aad0328dd0c52246a580e58d88b5e84b6f7a563bc83cab957d48a3ca93f8353",
+      "stars": 3,
+      "units": 9,
+      "ticks": 535,
+      "cost": 525,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-06",
+      "fingerprint": "c78690beb98e7ad5b8107e3209908903313b046405fade97faeeebef1ff33375",
+      "stars": 3,
+      "units": 6,
+      "ticks": 352,
+      "cost": 475,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-07",
+      "fingerprint": "c1530c37cebf0093da4b3cb1be730e8025c17e0e08d2ead337963a8b6dc85606",
+      "stars": 3,
+      "units": 9,
+      "ticks": 544,
+      "cost": 505,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-08",
+      "fingerprint": "b8eefabca6e9f6eaed240c61a3f4734c496e7a3fbaaddafbfe07604ebad01042",
+      "stars": 3,
+      "units": 7,
+      "ticks": 466,
+      "cost": 440,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-09",
+      "fingerprint": "64137a380150b9c6e12bd1517fe91db5ea03500af43f2882792a9bcd781e8095",
+      "stars": 3,
+      "units": 11,
+      "ticks": 864,
+      "cost": 590,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-10",
+      "fingerprint": "b90f5ef1dd5ee078976b73300904775ae07617f09b0faf337774ac8c7526089b",
+      "stars": 3,
+      "units": 14,
+      "ticks": 944,
+      "cost": 995,
+      "alternateStars": 3
+    },
+    {
+      "id": "03-X",
+      "fingerprint": "63fb665902891b59025a733aa4aa6c60ee9c3d21f990cd02f8382b75fe60f8b4",
+      "stars": 3,
+      "units": 8,
+      "ticks": 538,
+      "cost": 470,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-01",
+      "fingerprint": "7335dfcb49137a2c6f902b815ff9d3b017d28c7287e0e457fd8c626bf6110fbe",
+      "stars": 3,
+      "units": 6,
+      "ticks": 336,
+      "cost": 320,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-02",
+      "fingerprint": "67980c080994afb6886a5015941e78ffd014e82f1d1c9beec96439ac412f9449",
+      "stars": 3,
+      "units": 6,
+      "ticks": 455,
+      "cost": 445,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-03",
+      "fingerprint": "a9c323d6ca42cd1048e6128524c467257aedb268bc7090c7935517d8a9d4b734",
+      "stars": 3,
+      "units": 9,
+      "ticks": 555,
+      "cost": 595,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-04",
+      "fingerprint": "d6e32241fb9531f2d16596ccfe5f207f5587921e658f0fc70b49f16d1e8db3bb",
+      "stars": 3,
+      "units": 11,
+      "ticks": 607,
+      "cost": 430,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-05",
+      "fingerprint": "f5136b9648da0b9528d7aad56267637ee0b30022b74d134f53e54a9d22ce8ad7",
+      "stars": 3,
+      "units": 11,
+      "ticks": 344,
+      "cost": 915,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-06",
+      "fingerprint": "909d988035aa581534afe2a4dcd82a2fdb660272f6a47222250ca011bd84748d",
+      "stars": 3,
+      "units": 11,
+      "ticks": 987,
+      "cost": 590,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-07",
+      "fingerprint": "63ec8e1a82e210fba35afe25f113cc76e41bab9dbe0a43f94aedc994c2cf9826",
+      "stars": 3,
+      "units": 7,
+      "ticks": 371,
+      "cost": 505,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-08",
+      "fingerprint": "416bc9eb5d79d9bb22ebdaa1c8552116179eac1a44408fbf04a79969858bc21b",
+      "stars": 3,
+      "units": 19,
+      "ticks": 1329,
+      "cost": 585,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-09",
+      "fingerprint": "3b9211255d73b9c8469eac9483afd2dafc5e15b47f25bcfcafff9a8e315b1d29",
+      "stars": 3,
+      "units": 13,
+      "ticks": 508,
+      "cost": 1010,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-10",
+      "fingerprint": "95db75734c3a7c283e7115666ee0cbae7970526fba27fb9f5bc5b36a670bcf67",
+      "stars": 3,
+      "units": 30,
+      "ticks": 829,
+      "cost": 1340,
+      "alternateStars": 3
+    },
+    {
+      "id": "04-X",
+      "fingerprint": "3582c8fccabcb09e8e33d7888307f3fc4df52e274cd44ea72da5222941c6c26c",
+      "stars": 3,
+      "units": 13,
+      "ticks": 600,
+      "cost": 850,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-01",
+      "fingerprint": "4eb4d5eb724aece75eb022ca8f5e84266bc08f859a617a499a80382b26ab29d3",
+      "stars": 3,
+      "units": 8,
+      "ticks": 399,
+      "cost": 245,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-02",
+      "fingerprint": "86d8be1277ed29bb44ceb1b13f470f88a76251ca8371821345079627d32daa14",
+      "stars": 3,
+      "units": 7,
+      "ticks": 402,
+      "cost": 430,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-03",
+      "fingerprint": "187ddd0e80ccb8884014e3e7b70cc3da52bd10856a50eb66ee8d9f2f1b04ee4c",
+      "stars": 3,
+      "units": 11,
+      "ticks": 558,
+      "cost": 350,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-04",
+      "fingerprint": "738eed7ea06c352a7a31f3fea7c6b79b2979b9f7ba3112e23fba9dc451f651da",
+      "stars": 3,
+      "units": 8,
+      "ticks": 467,
+      "cost": 430,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-05",
+      "fingerprint": "b50e0c52f116f99ecab93c7f6a3688930e46ef6e85a1b95e863a124f9c354dcc",
+      "stars": 3,
+      "units": 8,
+      "ticks": 626,
+      "cost": 500,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-06",
+      "fingerprint": "eb1d66542cbd7418370c525af31b5c42ff1fd61ff6a3348bef144e0c5daa80d1",
+      "stars": 3,
+      "units": 13,
+      "ticks": 702,
+      "cost": 565,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-07",
+      "fingerprint": "20a8814a05e12fb054e6fcfa66c9730f8d749451f5b48520586f7e6409803074",
+      "stars": 3,
+      "units": 8,
+      "ticks": 604,
+      "cost": 555,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-08",
+      "fingerprint": "d7c0782856ff96a8712980f16ac9d0b6687508bb61a742a46eb77556c7efce91",
+      "stars": 3,
+      "units": 13,
+      "ticks": 1055,
+      "cost": 465,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-09",
+      "fingerprint": "69f586d3562e5e4e73b3e21c505a27a1f59247bbcb8bc7c9e4cd59e14fb36ab4",
+      "stars": 3,
+      "units": 13,
+      "ticks": 904,
+      "cost": 715,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-10",
+      "fingerprint": "fdb6838a75230a719aefc132d7d2bb746469ba6994e30cd813427054464fe632",
+      "stars": 3,
+      "units": 26,
+      "ticks": 823,
+      "cost": 1145,
+      "alternateStars": 3
+    },
+    {
+      "id": "05-X",
+      "fingerprint": "5314da27a160689430ad0ae48d64b18edc48a8d94ba8e81ac310b70286e84f3b",
+      "stars": 3,
+      "units": 9,
+      "ticks": 585,
+      "cost": 610,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-01",
+      "fingerprint": "f1cfe9fd28cc2097a414d6b6cc181d4da6dd1e8f326c1b23e92639fbfd7808a3",
+      "stars": 3,
+      "units": 19,
+      "ticks": 754,
+      "cost": 745,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-02",
+      "fingerprint": "fc5ada90a1cd3738510b0bdf5575b2d6768bec304a1554b2bfa8fe97ad1e656d",
+      "stars": 3,
+      "units": 14,
+      "ticks": 968,
+      "cost": 835,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-03",
+      "fingerprint": "07adcb65a530f82d6f6673b55e3d14acd87dcbf1f351cbfce9aad4c46ef27ce5",
+      "stars": 3,
+      "units": 19,
+      "ticks": 768,
+      "cost": 1035,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-04",
+      "fingerprint": "e195cee0727523809bc1a74d23c4b1d85ed2b17329d450403ce384c17328f031",
+      "stars": 3,
+      "units": 20,
+      "ticks": 926,
+      "cost": 965,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-05",
+      "fingerprint": "d0dc23001aa0645fc03b6d7211f7b9d4e1747733f687716644bf5bf4135c8522",
+      "stars": 3,
+      "units": 19,
+      "ticks": 724,
+      "cost": 990,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-06",
+      "fingerprint": "ed2e600d17bad7e17ad6a1d40e83f242c6d6d07920bb5c4d3ed8c6574cac1a35",
+      "stars": 3,
+      "units": 18,
+      "ticks": 1679,
+      "cost": 865,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-07",
+      "fingerprint": "052df4239e9f669f5acfcb9315f5c0110a183e0d3f03720fd0ff78be3a858e8a",
+      "stars": 3,
+      "units": 20,
+      "ticks": 965,
+      "cost": 1330,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-08",
+      "fingerprint": "39d2ad496cb76acc5f25be89b3c6d9e76a53750625f7d5aafd5c21be9aa56216",
+      "stars": 3,
+      "units": 22,
+      "ticks": 743,
+      "cost": 995,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-09",
+      "fingerprint": "df2b9f4cd2e747327a65611664df8c4283174c4d5d77397a858a24aa9a77dd78",
+      "stars": 3,
+      "units": 30,
+      "ticks": 898,
+      "cost": 1560,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-10",
+      "fingerprint": "a2d08c4d7882acd489c1f2b8eb097c0381a3ffbea88244076e0c3f1fc04d95be",
+      "stars": 3,
+      "units": 30,
+      "ticks": 2177,
+      "cost": 1630,
+      "alternateStars": 3
+    },
+    {
+      "id": "06-X",
+      "fingerprint": "0dead0f382e85e7e37ad7d205467916cda8f6edc885fee95ec01b274ae79186e",
+      "stars": 3,
+      "units": 30,
+      "ticks": 804,
+      "cost": 1475,
+      "alternateStars": 3
+    }
+  ]
+}

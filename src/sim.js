@@ -1,5 +1,6 @@
 import {zoneAt,district} from './world.js'
 import {HZ,dirs,machines,products,price,validate} from './data.js'
+import {trace,receive,outcome,outage,scoreOrder} from './mission.js'
 export function next(i,d,o,n=1){
  const [dx,dy]=dirs[d],x=i%o.w+n*dx,y=Math.floor(i/o.w)+n*dy
  return x>=0&&y>=0&&x<o.w&&y<o.h?x+y*o.w:-1
@@ -52,6 +53,7 @@ const blank=id=>({id,trait:null,ok:false,stress:0,bonus:0})
 export function createSim(o,a,previous=null){
  const err=validate(o,a);if(err)throw Error(err)
  const s={o,a,tick:0,qty:0,total:0,waste:0,earned:0,recovered:0,last:0,series:[0],seen:{},events:[],done:false,meetings:0}
+ if(o.goals)s.progress=previous?.progress?.slice()||o.goals.map(()=>0)
  if(previous)for(const k of ['tick','qty','total','waste','earned','recovered','last','series','seen','meetings'])s[k]=previous[k]
  s.nodes=a.map((n,i)=>{
    if(!n)return null
@@ -95,7 +97,9 @@ function begin(n){
  if(n.k==='vat'||n.k==='brain')n.p=blank(n.k==='brain'?'brain':'body')
  else if(n.k==='press'){
    if(n.q.length<2)return
+   const body=n.q.find(p=>p.id==='body')
    n.q.length=0;n.p=blank('body')
+   if(body?.path)n.p.path={...body.path}
  }else if(n.q.length){
    n.p=n.q.shift();n.from=n.p.from
    if(n.p.trait==='rest'&&n.k==='store'&&!n.p.rested){n.hold=20;n.p.rested=true;n.p.bonus+=5}
@@ -111,11 +115,13 @@ function ship(s,n){
   s.earned+=p.trait==='rich'?Math.floor(value*1.2):value
   s.seen[p.id]=(s.seen[p.id]||0)+1
  }
- if(valid&&(s.o.target==='any'||p.id===s.o.target)){
+ let good=valid&&(s.o.target==='any'||p.id===s.o.target)
+ if(s.o.goals)good=receive(s,n,p,valid)
+ else if(good){
    s.qty++;s.last=s.tick
    if(s.o.perks.includes('extra')&&s.qty%11===10)s.qty++
  }else s.waste++
- s.events.push({i:n.i,k:'ship',id:p.id,good:valid&&(s.o.target==='any'||p.id===s.o.target)})
+ s.events.push({i:n.i,k:'ship',id:p.id,good})
  n.result=s.events.at(-1).good
  n.p=null;n.flash=s.tick;n.count++
 }
@@ -149,6 +155,8 @@ export function step(s,trial=false){
    for(const n of live)begin(n)
    for(const n of live)refreshTraits(s,n)
    for(const n of live){
+     if(o.goals&&outage(s,n)){n.status='break';continue}
+     if(o.shift==='pulse'&&tick%160<80&&(n.k==='lab'||n.k==='trait'))n.rate*=2
      if(n.k==='turbo'){n.status='active';n.active++;continue}
      if(!n.p){n.status='idle';n.hungry++;continue}
      if(n.hold>0){n.status='wait';n.hold--;n.wait++;continue}
@@ -157,6 +165,7 @@ export function step(s,trial=false){
        if(n.t<n.period)continue
        if(n.k==='out'){ship(s,n);continue}
        n.p=transform(n.p,n.k,n.m)
+       if(o.goals)trace(n.p,n.k,n.boost)
        if(n.k==='gate')n.result=n.p.ok
        if(n.k==='rec'){s.recovered++;if(n.zone==='recycle')n.p.bonus+=6}
        n.flash=tick
@@ -186,7 +195,7 @@ export function step(s,trial=false){
    }
  }
  if(tick%HZ===0){s.series.push(s.qty);if(s.series.length>601)s.series.shift()}
- if(!trial&&((o.seconds&&tick>=o.seconds*HZ)||(o.mode==='limit'&&s.qty>=o.quota)))s.done=true
+ if(!trial&&((o.seconds&&tick>=o.seconds*HZ)||((o.mode==='limit'||o.goals)&&s.qty>=o.quota)))s.done=true
  return s
 }
 export function report(s){
@@ -195,7 +204,8 @@ export function report(s){
  const slow=work.slice().sort((a,b)=>b.blocked-a.blocked)[0]
  const idle=work.filter(n=>n.k!=='out').sort((a,b)=>b.hungry-a.hungry)[0]
  const util=work.reduce((v,n)=>v+n.active,0)/Math.max(1,work.reduce((v,n)=>v+tick-n.stamp,0))
- return {qty,last,tick,waste,total,earned,recovered,series,pass:qty>=o.quota,util:Math.round(util*100),cost:price(s.a),area:s.live.length-o.exits.length,slow:slow?.blocked?{i:slow.i,k:slow.k,t:slow.blocked}:null,idle:idle?.hungry?{i:idle.i,k:idle.k,t:idle.hungry}:null,seen:s.seen,meetings:s.meetings}
+ const base={qty,last,tick,waste,total,earned,recovered,series,pass:qty>=o.quota,util:Math.round(util*100),cost:price(s.a),area:s.live.length-o.exits.length,slow:slow?.blocked?{i:slow.i,k:slow.k,t:slow.blocked}:null,idle:idle?.hungry?{i:idle.i,k:idle.k,t:idle.hungry}:null,seen:s.seen,meetings:s.meetings}
+ return o.goals?outcome(s,base):base
 }
 export function replay(o,a){
  if(!o.seconds)throw Error('不能提交沙盒记录')
@@ -204,6 +214,7 @@ export function replay(o,a){
  return report(s)
 }
 export function compare(a,b,metric='qty'){
+ if(metric==='stars')return scoreOrder(a,b)
  if(metric==='time')return a.last-b.last||a.cost-b.cost||a.area-b.area
  if(metric==='cost')return a.cost-b.cost||a.area-b.area||a.last-b.last
  if(metric==='area')return a.area-b.area||a.cost-b.cost||a.last-b.last

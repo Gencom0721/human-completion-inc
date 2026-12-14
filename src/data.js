@@ -1,4 +1,5 @@
 import {configure,core,usable} from './world.js'
+import {checkMission} from './mission.js'
 export const VERSION = '2.0.0'
 export const HZ = 20
 export const dirs = [[1,0],[0,1],[-1,0],[0,-1]]
@@ -83,7 +84,7 @@ export const perks={
  pair:['并行冲压','组装机的周期缩短 30%。'],
  rest:['弹性工时','每个订单的时限延长 10 秒。']
 }
-export const names={tutorial:'新手教学',daily:'每日订单',endless:'无限经营',sandbox:'研究沙盒',limit:'极限效率',custom:'玩家挑战',replay:'生产回放'}
+export const names={tutorial:'新手教学',daily:'每日订单',endless:'无限经营',sandbox:'研究沙盒',limit:'极限效率',custom:'玩家挑战',replay:'生产回放',campaign:'人类复兴计划',dispatch:'每日特派'}
 export const dayKey=(time=Date.now())=>new Date(time+8*3600e3).toISOString().slice(0,10)
 export function seedOf(s){let v=2166136261;for(const a of s)v=Math.imul(v^a.charCodeAt(),16777619);return v>>>0}
 export function makeOrder(mode,date=dayKey(),config={}){
@@ -168,5 +169,6 @@ export function validate(o,a){
  }
  if(o.variant==='pc'&&a.filter(n=>n?.k==='pc').length>2)return '本订单限用两台电脑'
  if(price(a)>o.budget)return '预算不足，还差 '+(price(a)-o.budget)
+ if(o.goals)return checkMission(o,a)
  return ''
 }

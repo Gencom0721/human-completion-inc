@@ -16,7 +16,10 @@
     "test": "node --test tests/sim.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "test:camera": "node tests/camera.mjs",
-    "test:performance": "node tests/performance.mjs"
+    "test:performance": "node tests/performance.mjs",
+    "campaign:generate": "node tools/campaign/publish.mjs",
+    "test:campaign": "node tools/campaign/publish.mjs --check && node --test tests/campaign.test.mjs",
+    "test:campaign:browser": "node tests/campaign-browser.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"
