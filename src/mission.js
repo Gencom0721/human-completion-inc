@@ -19,7 +19,7 @@ export function trace(p,k,boost){
  if(k==='gate')p.stamps=(p.stamps||0)+1
 }
 function fits(g,p,i){
- return g.id===p.id&&(g.port==null||i===g.port)&&(!g.trait||g.trait===p.trait)&&
+ return g.id===p.id&&(g.port==null||i===g.port)&&(!g.trait||g.trait===p.trait)&&(!g.from||g.from===p.path?.recycled)&&
    g.via.every(k=>k==='stamp'?p.stamps>=2:k==='talked'||k==='rested'?p[k]:p.path?.[k])
 }
 export function receive(s,n,p,valid){

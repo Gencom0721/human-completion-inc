@@ -4,9 +4,11 @@
 
 ## 本地运行
 
-推荐使用 Node.js 24 和随附的 npm。克隆仓库后，在项目根目录依次执行：
+推荐使用 Node.js 24 和随附的 npm。使用有权访问私有仓库的 GitHub 账户执行以下命令。
 
 ```sh
+git clone https://github.com/Gencom0721/human-completion-inc.git
+cd human-completion-inc
 npm ci
 npm run build
 npm start
@@ -15,6 +17,12 @@ npm start
 打开 [http://127.0.0.1:4173/](http://127.0.0.1:4173/)。端口可通过环境变量 `PORT` 调整。修改源码后重新运行 `npm run build` 并刷新页面。榜单数据保存在本机的 `local/` 目录中。
 
 构建会生成根目录的 `game.js` 和静态站点 `dist/`。仅部署静态站点时不包含排行榜服务。常规构建不需要 Blender、Git LFS 或 API 密钥。
+
+## 战役《人类复兴计划》
+
+首页进入「人类复兴计划」，选中亮起的站点，点「接管车间」。第一关在金色缺口补上一格向右的传送带，再点「正式生产」。点击任务名查看配方、设备限制、履历条件与三星目标。战役包含六章 60 个主线站、6 个隐藏站和独立的每日特派。存档与最佳布局保存在当前浏览器。
+
+[逐关清单与复算报告](docs/人类复兴计划.md) · [生成器与规则](docs/战役开发.md) · [选关美术来源](docs/revival-art.md)
 
 ## 目录与资源
 
@@ -26,3 +34,5 @@ npm start
 ## 开发检查
 
 `npm test` 运行模拟逻辑测试。完成构建后，可按需运行 `npm run test:browser`、`npm run test:camera` 或 `npm run test:performance`。浏览器检查需要本机安装 Chrome、Chromium 或 Edge，必要时用 `CHROME_PATH` 指定可执行文件。截图和报告写入本地的 `work/` 或 `deliverables/`。
+
+运行 `npm run test:campaign` 复算战役，`npm run test:campaign:browser` 检查三种屏幕的首关交互，`npm run test:campaign:tour` 在隔离存档中逐站验证正式生产和解锁。

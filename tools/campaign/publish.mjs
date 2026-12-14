@@ -11,7 +11,7 @@ import {REVISION,tags} from '../../src/mission.js'
 const levels=generateAll()
 const seen=new Set(),signatures=new Set(),similar=[],pairs=[],byTier=[0,0,0,0,0]
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
-const fingerprint=({o,graph})=>digest([graph.replace(/\s+/g,' '),o.goals.map(g=>[g.id,g.trait,g.via]),o.shift])
+const fingerprint=({o,graph})=>digest([graph.replace(/\s+/g,' '),o.goals.map(g=>[g.id,g.trait,g.via,g.from]),o.shift])
 const features=({o,graph})=>new Set([...graph.split(/\s*[|>,]\s*/).flatMap(part=>{
  const tokens=part.split(' ')
  return tokens.slice(1).map((k,i)=>tokens[i]+'→'+k)
@@ -64,7 +64,7 @@ for(const [ch,[name,loc,who,story,ending]] of chapters.entries()){
  docs.push('','## '+(ch+1)+' · '+name+' / '+loc,'',story+' '+ending,'',
  '|站点|关卡|目标与口岸|规则及解题要点|地图|难度|预算 / 三星造价|时限 / 三星秒数|参考造价 / 秒数|备选星|','|---|---|---|---|---|---:|---:|---:|---:|---:|')
  for(const {o,result:r,alt} of levels.filter(l=>l.o.chapter===ch)){
-  const goals=o.goals.map(g=>cellName(g.port,o)+' '+products[g.id].name+'×'+g.count+' '+[modeName(g.trait),...g.via.map(k=>tags[k])].filter(Boolean).join('+')).join('，')
+  const goals=o.goals.map(g=>cellName(g.port,o)+' '+products[g.id].name+'×'+g.count+' '+[modeName(g.trait),...g.via.map(k=>k==='rec'&&g.from?'回收'+products[g.from].name:tags[k])].filter(Boolean).join('+')).join('，')
   docs.push('|'+[o.level,o.title,goals,o.rule+'。'+o.hint,o.size,o.difficulty,o.budget+' / '+o.stars.cost,o.seconds+' / '+o.stars.tick/HZ,r.cost+' / '+r.tick/HZ,alt?.result.stars||'—'].join('|')+'|')
  }
 }

@@ -1,0 +1,7 @@
+# 人类复兴计划 · 美术来源
+
+选关背景由内置 imagegen 生成。[PNG 原画](../art/concepts/revival.png) 经 Sharp 以 94 品质编码为 [WebP](../assets/revival.webp)。站点、升降机和通电效果在游戏中实时绘制。人物和设备沿用 07 号工厂原有素材。
+
+## 生成提示词
+
+Use case: illustration-story. Asset type: a finished 16:9 landscape, full bleed pixel art game background for the Human Revival campaign. Draw an enormous multi-tier underground industrial complex in a rock cavern, seen from the side in architectural cutaway. Three distinct terrace levels recede into blue haze. A deep central glowing aquamarine reactor well, giant glass turquoise bio-culture vats on lower left, ochre gantry crane and winch high left, a tall freight elevator tower on the right and wide maintenance bridges. Each floor has different shapes, widths, silhouettes, and pools of light. Copper ventilation ducts, chunky cast metal beams, bundled cables and warm amber lamps, tiny hazard stripes, algae, misty steam. Deep midnight indigo shadows, slate blue metal, verdigris, luminous mint and selective warm molten gold. Atmospheric but crisp commercial Japanese 32-bit pixel art, intentional hard-edged pixel clusters, dark ink outlines, limited detailed texture, beautifully composed, sense of immense depth and age, subdued middle tonal values so game markers will read. Show a coherent scene edge to edge. NO writing, NO numbers or glyphs, NO interface, NO location markers, NO border, NO characters, no panels or diagrams. Wide cinematic 16:9.

@@ -58,7 +58,7 @@ export function gameServer({file=join(root,'local','rankings-v2.json')}={}){
    return reply(200,{verified:true,qty:row.qty})
   }
   const name=url.pathname==='/'?'index.html':url.pathname.slice(1)
-  if(!['GET','HEAD'].includes(req.method)||!(/^(index\.html|game\.js|src\/game\.css|assets\/[\w-]+\.(webp|woff2|txt|svg))$/.test(name)))return reply(404,{error:'Not found'})
+  if(!['GET','HEAD'].includes(req.method)||!(/^(index\.html|game\.js|src\/(game|revival)\.css|assets\/[\w-]+\.(webp|woff2|txt|svg))$/.test(name)))return reply(404,{error:'Not found'})
   try{
    const data=readFileSync(join(root,name))
    res.writeHead(200,{'Content-Type':types[extname(name)],'Content-Length':data.length,'Cache-Control':'no-cache'})

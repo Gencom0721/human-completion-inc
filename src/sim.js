@@ -164,7 +164,9 @@ export function step(s,trial=false){
        n.status='active';n.active++;n.t=Math.min(n.period,n.t+n.rate)
        if(n.t<n.period)continue
        if(n.k==='out'){ship(s,n);continue}
+       const recycled=o.goals&&n.k==='rec'?n.p.id:null
        n.p=transform(n.p,n.k,n.m)
+       if(recycled)n.p.path={recycled}
        if(o.goals)trace(n.p,n.k,n.boost)
        if(n.k==='gate')n.result=n.p.ok
        if(n.k==='rec'){s.recovered++;if(n.zone==='recycle')n.p.bonus+=6}

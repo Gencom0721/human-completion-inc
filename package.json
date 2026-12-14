@@ -19,7 +19,8 @@
     "test:performance": "node tests/performance.mjs",
     "campaign:generate": "node tools/campaign/publish.mjs",
     "test:campaign": "node tools/campaign/publish.mjs --check && node --test tests/campaign.test.mjs",
-    "test:campaign:browser": "node tests/campaign-browser.mjs"
+    "test:campaign:browser": "node tests/campaign-browser.mjs",
+    "test:campaign:tour": "node tests/campaign-tour.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

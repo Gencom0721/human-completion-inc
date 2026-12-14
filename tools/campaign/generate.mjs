@@ -120,7 +120,8 @@ export function dismantle(o,a,ch,no,seed){
  if(ch===0&&no<=6){
    const target=['','belt','belt','brain','coffee','gate','arm'][no]
    const options=editable.filter(([,k])=>k===target)
-   removed=no===2?options.slice(-2):[options.at(-1)]
+   const corner=options.find(n=>n[2]===1)?.[0]
+   removed=no===2?options.filter(([i])=>i===corner||i===corner+o.w):[options.at(-1)]
  }else{
    const ranked=editable.map(n=>[n,seedOf(seed+'-'+n[0])%1000+(n[1]==='belt'?100:0)]).sort((a,b)=>b[1]-a[1])
    const ratio=Math.min(.84,.25+ch*.079+no*.016+(no>=10?.1:0))
@@ -176,6 +177,9 @@ export function generate(ch,no,plan,seed=seedOf(plan[0])){
  if(!shifts[shift])throw Error('Missing shift')
  const map=reference(graph,seed,ch,no),{w,h,a,exits}=map
  const goals=contracts(spec,exits),rocks=obstacles(map,terrain,seed)
+ // A return line must actually disassemble the specified incoming product.
+ const recycledInput={'05-04':'human','05-05':'ai','05-07':'double','05-09':'office','05-10':'ai','05-X':'cat','06-04':'office','06-07':'ai','06-09':'ai','06-X':'ai'}
+ for(const g of goals)if(g.via.includes('rec'))g.from=recycledInput[id]
  const o={id:REVISION+':'+id,level:id,version:VERSION,revision:REVISION,mode:'campaign',metric:'stars',day:1,perks:[],date:'',title,chapter:ch,no,story,hint,terrain,shift,rule:shifts[shift],variant:['break','monday'].includes(shift)?shift:'',seed,
   size:w+'x'+h,w,h,exits,rocks,goals,target:goals[0].id,quota:9999,budget:9999,seconds:36,stars:{},...restrictions(a,ch,no),
   fixed:pack(a).filter(n=>map.fixed.includes(n[0])),startView:[w/2,h/2]}

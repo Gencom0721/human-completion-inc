@@ -41,7 +41,7 @@ export function nextLevel(o){
  if(o.no===11||o.mode!=='campaign')return
  return levels.find(n=>n.no<=10&&n.chapter*10+n.no===o.chapter*10+o.no+1)
 }
-export const targetLine=(o,g)=>[products[g.id].name,modeName(g.trait),...g.via.map(k=>tags[k])].filter(Boolean).join(' · ')
+export const targetLine=(o,g)=>[products[g.id].name,modeName(g.trait),...g.via.map(k=>k==='rec'&&g.from?'回收'+products[g.from].name:tags[k])].filter(Boolean).join(' · ')
 export const goalText=o=>o.goals.map(g=>cellName(g.port,o)+' '+targetLine(o,g)+' ×'+g.count).join('，')
 export const starText=o=>'造价 ≤ '+o.stars.cost+'　/　'+(o.stars.tick/HZ).toFixed(1)+' 秒内完成且零退回'
 export const awards=[
@@ -73,6 +73,7 @@ export function reaction(o,r){
   const reason=r.slow?cellName(r.slow.i,o)+' 堵了 '+(r.slow.t/HZ).toFixed(1)+' 秒。':''
   return reason+(j>=0?cellName(o.goals[j].port,o)+' 还缺 '+(o.goals[j].count-r.progress[j])+' 件。':'')+o.hint
  }
+ if(o.mode==='dispatch')return '今日特派已签收。下一班电梯将带来一张新的工单。'
  if(o.no===10)return chapters[o.chapter][4]
  if(o.no===11)return ['礼物签收了。寄件日期是停工后的第二天。','影子下车了。第四道门留着一枚旧工牌。','他笑了。原来异常不是一回事，快乐又是另一回事。','两份分红都被捐给了同一家孤儿院。','纸箱里只有一道爪印。打印机还在吐收据。','周末生效。五位管理员第一次同时切换到离线。'][o.chapter]
  const remarks=[

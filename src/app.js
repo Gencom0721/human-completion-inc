@@ -2,6 +2,9 @@ import {icon,logo,titleArt} from './icons.js'
 import {AudioBus,titleAtmosphere} from './fx.js'
 import {VERSION,staff,dayKey,archive,products,perks,traits,labModes,modeName,names,machines,makeOrder,price,starter,validate,gapAt,arrows,HZ} from './data.js'
 import {step,report,replay,createSim,compare,period,next} from './sim.js'
+import {chapters,levels,findLevel,dispatchOrder,progressOf,stars,playable,nextLevel,recordMission,reaction,targetLine} from './campaign.js'
+import {drawCampaign,rankStars,summaryRows,missionGuide,honorSheet} from './revival.js'
+import {scoreOrder} from './mission.js'
 const $=id=>document.getElementById(id),html=(id,value)=>$(id).innerHTML=value
 const esc=s=>String(s).replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]))
 import {readStorage,draftOf,readDraft,storeKey,payout} from './storage.js'
@@ -26,7 +29,7 @@ function homeButtons(){
  html('utils',square('sound',settings.muted?'mute':'sound',settings.muted?'开启声音':'静音','square')+square('settings','settings','系统设置','square'))
  html('title',titleArt())
  const option=(action,ic,title,main=false)=>'<button class="metal'+(main?' primary':'')+'" data-action="'+action+'">'+icon(ic)+'<span>'+title+'</span>'+icon(main?'play':'go','end')+'</button>'
- html('menu',option('daily','order','每日订单',true)+option('endless','infinity','无限经营')+option('research','flask','生产研究')+'<div class="pair">'+control('archive','产品档案','book','metal')+control('rank','排行榜','trophy','metal')+'</div>')
+ html('menu',option('campaign','plant','人类复兴计划',true)+option('daily','order','每日订单')+option('endless','infinity','无限经营')+option('research','flask','生产研究')+'<div class="pair">'+control('archive','产品档案','book','metal')+control('rank','排行榜','trophy','metal')+'</div>')
  const hour=new Date().getHours(),hello=hour<6?'夜深了':hour<11?'早上好':hour<14?'中午好':hour<18?'下午好':'晚上好'
  const best=db.records.filter(r=>r.key===makeOrder('daily').id).sort((a,b)=>compare(a,b))[0]
  html('comms',avatar(0)+'<span class="radio"><span class="chief">白璃 · 总经理<i class="wave"></i></span>'+hello+'，主管。<br>'+(best?'今日最佳已交付 '+best.qty+' 人。':'今天也请好好制造人类。')+'</span>')
@@ -75,8 +78,16 @@ function restoreOrder(mode,config={}){
 }
 function enter(o,a,isReplay=false){
  const sim=createSim(o,a)
+ $('revival').hidden=true
+ $('missionAlerts').hidden=!o.goals
  closePanel();$('home').hidden=true;$('factory').hidden=false;$('factory').classList.remove('focusMode')
  game={o,a,sim,tool:'belt',dir:0,phase:isReplay?'replay':'edit',speed:1,pause:false,replay:isReplay,high:settings.quality,undo:[],redo:[],preview:null,gap:!isReplay&&!demo(o)&&!a[gapAt(o)]&&o.mode!=='custom'&&a[gapAt(o)-1]?.k==='coffee',recent:[...list],lastGood:0,notice:false}
+ if(o.goals){
+  game.gap=false
+  const urgent=o.guideTiles.length&&o.no===3?'brain':o.guideTiles.length&&o.no===4?'coffee':o.guideTiles.length&&o.no===5?'gate':o.guideTiles.length&&o.no===6?'arm':'belt'
+  game.tool=urgent
+  game.recent=[...new Set([urgent,'belt',...o.available.filter(k=>!o.fixed.some(n=>n[1]===k)),...o.available])].slice(0,7)
+ }
  view.reset(o)
  view.pins=db.drafts[o.id]?.pins||[]
  if(demo(o))for(let i=0;i<(o.id==='complex'?790:230);i++){step(sim,true);view.advance(sim)}
@@ -84,6 +95,7 @@ function enter(o,a,isReplay=false){
  $('inspect').hidden=$('tooltip').hidden=true
  renderHud();toolbox();gameTools();drawMapControls()
  if(isReplay)say(4,'正在复现已保存的布局。可暂停后逐帧检查。')
+ else if(o.goals)say(chapters[o.chapter][2],o.hint)
  else if(game.gap)say(0,'点击下方黄色「＋」接通产线。')
  else say(o.mode==='sandbox'?3:0,o.id==='complex'?'点「全图」查看九个厂区。':o.mode==='sandbox'&&!demo(o)?'点击设备查看详情，拖动铺带。':o.rule)
  sound.mode='edit';sound.play('start');refreshStats()
@@ -91,11 +103,12 @@ function enter(o,a,isReplay=false){
 }
 function backHome(){
  if(game)draft()
+ $('revival').hidden=true
  cancelStroke();pointers.clear();pinch=null;space=false;game=null;closePanel();$('factory').hidden=true;$('home').hidden=false;sound.mode='home';homeButtons()
 }
 function renderHud(){
  const {o,phase}=game
- html('hud',square('return','back','返回首页')+'<button class="orderBtn" data-action="guide"><small>'+orderTitle(o)+'</small><span>'+o.title+icon('info')+'</span></button>'+
+ html('hud',square('return','back',o.goals?'返回站点':'返回首页')+'<button class="orderBtn" data-action="guide"><small>'+orderTitle(o)+'</small><span>'+o.title+icon('info')+'</span></button>'+
  '<div class="goal">'+product(o.target==='any'?'human':o.target)+'<div><small>'+(products[o.target]?.name||'全部合格品')+'</small><strong id="count"></strong><span id="quota">'+(o.quota?' / '+o.quota:'')+'</span></div><div class="gauge"><i id="fill"></i></div></div>'+
  '<button id="flow" data-action="flow" title="查看产线状态"></button><div class="stat money">'+icon('coin')+'<div><small>剩余预算</small><strong id="budget"></strong></div></div><div class="stat time">'+icon('time')+'<div><small id="timerLabel"></small><strong id="timer"></strong></div></div>'+square('gameMenu','settings','操作菜单'))
 }
@@ -110,6 +123,7 @@ function refreshStats(){
  if(flow.className!==state)flow.className=state
  set('flow',stopped.length?'堵塞 '+stopped.length+' 处':recovering?'运输恢复':'运转 '+sim.live.filter(n=>n.status==='active'&&n.k!=='belt').length+' 台')
  const trial=phase==='edit'
+ if(o.goals)updateManifest(o,sim)
  set('timerLabel',trial?'试运行':'剩余时间');set('timer',fmt(trial?Math.floor(sim.tick/HZ):Math.max(0,Math.ceil(o.seconds-sim.tick/HZ))))
  $('timer').className=!trial&&o.seconds*HZ-sim.tick<=200?'red':''
  $('fill').style.width=(o.quota?Math.min(100,100*sim.qty/o.quota):100)+'%'
@@ -143,7 +157,7 @@ function hideInfo(){view.focus=-1;$('inspect').hidden=true;infoTab=''}
 function details(i){
  const n=game.a[i];if(!n)return hideInfo()
  view.focus=i;infoTab='detail'
- const m=machines[n.k],o=game.o,editable=game.phase==='edit'&&n.k!=='out'
+ const m=machines[n.k],o=game.o,editable=game.phase==='edit'&&n.k!=='out'&&!o.fixed?.some(row=>row[0]===i)
  $('inspect').hidden=false
  html('inspect','<div class="line">'+machine(n.k)+'<div><b>'+m.name+' · '+posName(i,o)+'</b><small>'+(n.k==='turbo'?'相邻 4 格':(game.sim.nodes[i].period/HZ).toFixed(2)+' 秒 / 件')+'　'+(n.k==='out'?'固定':'朝'+arrows[n.d]+'　₵ '+m.cost)+'</small></div>'+square('hide','close','关闭')+'</div><p>'+m.desc+'</p><p class="readout" id="readout"></p>'+
  (n.m?'<div class="modeLine">'+(editable?control('mode','切换 · '+modeName(n.m),'rotate','ui'):'<b>'+modeName(n.m)+'</b>')+(traits[n.m]?'<small>'+traits[n.m][1]+'</small>':'')+'</div>':'')+
@@ -162,7 +176,7 @@ function startRun(){
  if(!g||g.replay)return
  g.blocked=g.restored=0;g.phase='run';g.sim=createSim(g.o,g.a);g.pause=false;g.report=null;view.particles=[];g.lastGood=0;view.path=[];hideInfo()
  acc=0;prevTime=performance.now();closePanel();toolbox();sound.play('start')
- say(0,'正式生产已开始。试运行库存已清空，布局已锁定。')
+ say(g.o.goals?chapters[g.o.chapter][2]:0,g.o.goals?g.o.rule+'。已清空试运行库存，开始收货。':'正式生产已开始。试运行库存已清空，布局已锁定。')
 }
 function stopRun(){
  const g=game
@@ -187,7 +201,9 @@ function tickGame(){
  for(const e of s.events){
    if(e.k==='ship'){
      view.emit(e.i,e.k,e.id,e.good);sound.play(e.good?'ship':'error')
-     if(!g.replay&&!demo(g.o)&&s.seen[e.id]&&!db.seen[e.id]){
+     if(g.o.goals){
+      if(!e.good&&performance.now()-lastMessage>3000)say(4,cellName(e.i,g.o)+' 退回了'+products[e.id].name+'，核对品种、履历和最终质检。')
+     }else if(!g.replay&&!demo(g.o)&&s.seen[e.id]&&!db.seen[e.id]){
       db.seen[e.id]=1;save();say(3,'新档案「'+products[e.id].name+'」已收录。'+products[e.id].text)
      }else if(!e.good&&performance.now()-lastMessage>2800)say(4,'本批有 '+s.waste+' 件退回。请核对品种和质检章。')
    }
@@ -230,7 +246,8 @@ function commit(a,record=true){
  for(let i=0;i<a.length;i++)if(g.a[i]?.k!==a[i]?.k){
   view.built[i]=performance.now();view.emit(i,a[i]?'place':'delete')
  }
- g.a=a;g.cost=price(a);g.sim=createSim(g.o,a,g.sim);g.notice=false
+ g.a=a;g.cost=price(a);g.sim=createSim(g.o,a,g.o.goals?null:g.sim);g.notice=false
+ if(g.o.goals&&g.o.guideTiles.length&&g.o.guideTiles.every(i=>a[i]))say(chapters[g.o.chapter][2],'工位已接入。检查箭头和试运行出货，再点「正式生产」。')
  sound.play(priceBefore>price(a)?'delete':'place')
  if(g.gap&&a[gapAt(g.o)]?.k==='belt'&&a[gapAt(g.o)]?.d===0){
   g.gap=false;say(2,'线路接通！等人走过质检门，再点「正式生产」交付。');sound.play('start')
@@ -238,8 +255,8 @@ function commit(a,record=true){
  hideInfo();refreshStats();draft();return true
 }
 function setTool(k){
- const g=game;if(!g||g.phase!=='edit'||g.o.ban.includes(k))return
- if(machines[k]&&!g.recent.includes(k)){g.recent.splice(1,0,k);g.recent.length=7}
+ const g=game;if(!g||!k||g.phase!=='edit'||g.o.ban.includes(k))return
+ if(machines[k]&&!g.recent.includes(k)){g.recent.splice(1,0,k);g.recent.length=Math.min(g.recent.length,7)}
  g.tool=k;view.path=[];view.error='';view.hover=-1;hideInfo();closePanel();toolbox()
 }
 function turn(i){
@@ -255,7 +272,7 @@ function blueprint(path){
  const g=game,a=g.a.slice()
  for(let i=0;i<path.length;i++){
    const ix=path[i],old=a[ix]
-   if(old?.k==='out'||g.o.rocks.includes(ix))continue
+   if(old?.k==='out'||g.o.rocks.includes(ix)||g.o.fixed?.some(n=>n[0]===ix))continue
    if(g.tool==='trash'){a[ix]=null;continue}
    if(!machines[g.tool]||old&&old.k!=='belt')continue
    const k=g.tool,ms=machines[k],dirTo=(u,v)=>[0,1,2,3].find(d=>next(u,d,g.o)===v)
@@ -356,6 +373,7 @@ function showParts(){
 }
 function showGuide(){
  const {o}=game
+ if(o.goals)return showPanel('任务简报 · '+o.title,missionGuide(o,game.sim),control('archive','产品配方','book')+control('close','返回车间','go','ui primary'),'missionPanel')
  showPanel('主管手册','<div class="memo"><small>'+orderTitle(o)+'　/　'+o.date+'</small><h3>'+o.title+'</h3><p>'+o.rule+'</p><p>'+(o.quota?'在 '+o.seconds+' 秒内交付 '+o.quota+' 名'+products[o.target].name+'。预算 '+amt(o.budget)+'。':'所有产品均可出货。')+'</p></div>'+
  '<h3>第一条生产线</h3><div class="recipeLine">'+['vat','brain','press','coffee','gate','out'].map(k=>'<span>'+machine(k)+machines[k].name+'</span>').join('')+'</div><p>培养舱和大脑舱从不同方向送入组装机。普通人类经过咖啡机变成上班族，再经质检门和出货口交付。</p>'+
  (o.target!=='any'?'<p class="gold">本单配方　'+products[o.target].recipe+'</p>':'')+
@@ -365,7 +383,7 @@ function showGuide(){
 }
 function showMenu(){
  const edit=game.phase==='edit'
- const items=[['guide','book','主管手册'],['settings','settings','系统设置'],['archive','flask','产品档案'],['stats','order','生产报告'],...(edit?[['save','save','保存布局'],['reset','rotate','复位布局'],['clear','trash','清空车间']]:[]),['return','back','返回首页']]
+ const items=[['guide','book',game.o.goals?'任务简报':'主管手册'],['settings','settings','系统设置'],['archive','flask','产品档案'],['stats','order','生产报告'],...(edit?[['save','save','保存布局'],['reset','rotate','复位布局'],['clear','trash','清空车间']]:[]),['return','back',game.o.goals?'返回站点':'返回首页']]
  showPanel('控制台','<div class="toolMenu">'+items.map(([a,i,t])=>control(a,t,i)).join('')+'</div><p class="note">修改布局时自动保存。回放、玩家挑战和正式生产中的库存不写入草稿。</p>','','small')
 }
 let arcTab='products'
@@ -427,6 +445,17 @@ const emptyLayout=o=>Array.from({length:o.w*o.h},(_,i)=>o.exits.includes(i)?{k:'
 function settle(){
  const g=game,r=report(g.sim),o=g.o
  g.phase='done';g.pause=true;g.report=r
+ if(o.goals){
+  if(!g.replay){
+   const record=recordMission(revival,o,g.a,r)
+   g.best=record.best;g.earned=record.earned
+   if(r.pass&&client.available){
+    db.pending.push(record.ticket);db.pending=db.pending.slice(-24);flush(db,save)
+   }
+   draft();save()
+  }
+  toolbox();sound.play(r.pass?'win':'error');return missionResult(g,r)
+ }
  if(!g.replay){
   if(r.qty)unlock('first')
   if(Object.keys(r.seen).some(id=>products[id]?.rare))unlock('rare')
@@ -452,6 +481,7 @@ function settle(){
 function reportPanel(live=false){
  const g=game,{o}=g,r=live?report(g.sim):g.report
  if(!r)return
+ if(o.goals)return missionResult(g,r,live)
  const stats=[['合格目标',r.qty+' / '+(o.quota||'∞')],['总出货',r.total],['命中率',r.total?Math.round(100*r.qty/r.total)+'%':'—'],['每秒产量',r.tick?(r.qty*HZ/r.tick).toFixed(2):'—'],['建造成本',r.cost],['占地',r.area+' 格'],['利用率',r.util+'%'],['退回',r.waste+' 件'],['总产值','₵ '+r.earned]]
  const pts=r.series.slice();if(pts.at(-1)!==r.qty)pts.push(r.qty)
  const line=pts.map((q,i)=>((i*460)/Math.max(1,pts.length-1)).toFixed(1)+','+(58-q*54/Math.max(1,r.qty)).toFixed(1)).join(' ')
@@ -606,6 +636,63 @@ function flowPanel(){
  (stopped.length?stopped.map(n=>control('locate/'+n.i,cellName(n.i,game.o)+'　'+machines[n.k].name+'　'+(n.k==='portal'&&n.pair==null?'缺少配对端':'堵塞 '+(n.jam/HZ).toFixed(1)+' 秒'),'pin','entry')).join(''):'<p>目前没有持续堵塞。</p>'),control('stats','查看报告','order'),'small')
 }
 
+const revival=progressOf(db)
+let selectedMission=null,missionRows=[]
+function campaignMap(o){
+ if(!o)return
+ if(game)backHome()
+ closePanel();$('home').hidden=true;$('factory').hidden=true
+ selectedMission=o
+ drawCampaign($('revival'),revival,o,!!db.drafts[o.id])
+}
+function playStation(o,record=null){
+ if(!playable(revival,o))throw Error('请先接通前一座车间')
+ let a=unpack(o,o.initial)
+ if(record)a=readDraft(o,record)
+ else if(db.drafts[o.id]){
+  try{a=readDraft(o,db.drafts[o.id])}
+  catch{db.historyDrafts??={};db.historyDrafts[o.id]=db.drafts[o.id];toast('旧布局已归档，本关从初始车间开始。')}
+ }
+ if(o.mode==='campaign'&&!record)revival.selected=o.level
+ enter(o,a,!!record)
+}
+function updateManifest(o,s){
+ const key=s.progress.join(',')
+ if(game.manifestKey===key)return
+ game.manifestKey=key
+ const active=o.shift==='serial'?o.goals.findIndex((g,i)=>s.progress[i]<g.count):-1
+ html('missionAlerts',o.goals.map((g,i)=>control('rPort/'+i,product(g.id)+cellName(g.port,o)+' '+s.progress[i]+'/'+g.count,'',''+(s.progress[i]>=g.count?'met':i===active?'next':''),'title="'+targetLine(o,g)+'"')).join(''))
+ if(active>0&&game.phase==='run'&&game.openPort!==active){
+  game.openPort=active;say(chapters[o.chapter][2],'下一批开放收货 · '+cellName(o.goals[active].port,o)+' '+targetLine(o,o.goals[active]))
+ }
+}
+function missionResult(g,r,live=false){
+ const o=g.o,cleared=r.pass&&!live
+ const after=nextLevel(o)
+ const comment=live?'试运行允许随时调整，正式生产将从空库存重新计时。':reaction(o,r)
+ const header=live?'试运行统计':g.replay?'历史布局回放':r.pass?o.mode==='dispatch'?'今日特派完成':o.no===10?'章节考核通过':'车间已通电':'生产未达标'
+ const body='<div class="rMeta"><b>'+o.level+'　'+o.title+'</b>'+rankStars(r.stars)+'</div><p class="mint">'+staff[chapters[o.chapter][2]][0]+'　'+comment+'</p>'+
+  summaryRows(o,r)+'<div class="metrics">'+[['交付',r.qty+' / '+o.quota],['用时',(r.tick/HZ).toFixed(2)+' s'],['造价',r.cost],['退回',r.waste],['产值',r.earned],['回收',r.recovered]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>'+
+  '<p class="'+(r.pass?'mint':'dim')+'">'+(r.pass?'★':'☆')+' 全部订单达标　'+(r.pass&&r.economy?'★':'☆')+' 造价 ≤ '+o.stars.cost+'　'+(r.pass&&r.speed?'★':'☆')+' '+o.stars.tick/HZ+' 秒内零退回</p>'+
+  (!live&&!g.replay&&g.best?'<p class="gold">已保存个人最佳布局，可在站点回放。</p>':'')+
+  (!live&&!g.replay&&cleared&&o.no===10&&o.mode==='campaign'?'<p class="gold">恢复设施 · '+chapters[o.chapter][6]+(after?'　解锁「'+chapters[after.chapter][0]+'」':'　主线完成')+'</p>':'')+
+  (!live&&g.earned?.length?'<p class="mint">成就解锁　'+g.earned.map(row=>row[1]).join(' · ')+'</p>':'')
+ const footer=live?control('close','继续试验','play','ui primary'):(cleared&&!after&&!g.replay?'':control('rMap','返回站点','back'))+
+  (g.replay?control('restartReplay','再次回放','play','ui primary'):control('editAgain','调整布局','rotate')+
+  (cleared&&after?control('rNext','下一关','go','ui primary'):cleared?control('rMap',o.mode==='dispatch'?'完成特派':o.no===11?'返回地图':'完成复兴','trophy','ui primary'):control('guide','看提示','book','ui primary')))
+ showPanel(header,body,footer,'missionPanel missionResult')
+}
+async function missionRanking(o){
+ const best=revival.best[o.level]
+ const draw=(rows,verified)=>{
+  missionRows=rows.slice().sort(scoreOrder)
+  const content=missionRows.map((r,i)=>control('rWatch/'+i,'<b>#'+(i+1)+'</b><span>'+rankStars(r.stars)+'<small>'+r.cost+' 造价 · '+r.area+' 格</small></span><strong>'+(r.last/HZ).toFixed(2)+' s</strong>'+icon('play'),'','ranking')).join('')
+  showPanel(o.title+' · 关卡榜','<p class="note" id="missionBoard">'+(verified?'服务端复算记录':'本机最佳布局')+'　·　按星级、用时、造价排序</p>'+(content||'<p>暂无达标记录。</p>'),'','small')
+ }
+ draw(best?[best]:[],false)
+ const rows=await getRankings(o.id)
+ if(rows?.length&&dialog.open&&$('missionBoard')&&selectedMission===o)draw(rows,true)
+}
 function watch(r){
  const o=r.o
  if(!o)throw Error('历史记录缺少地图，已保留原成绩。')
@@ -622,6 +709,23 @@ function action(value){
  const [act,key]=value.split('/'),i=Number(key),g=game
  const edit=g?.phase==='edit'
  switch(act){
+ case 'campaign':case 'rResume':return campaignMap(findLevel(revival.selected)||levels[0])
+ case 'rHome':return backHome()
+ case 'station':return campaignMap(findLevel(key))
+ case 'chapter':{
+  const area=levels.filter(o=>o.chapter===i&&o.no<=10)
+  return campaignMap(area.find(o=>playable(revival,o)&&!stars(revival,o))||area[0])
+ }
+ case 'dispatch':return campaignMap(dispatchOrder())
+ case 'honors':return showPanel('复兴档案',honorSheet(revival),'','wide')
+ case 'rBrief':return showPanel('维修指令',missionGuide(selectedMission),control('rPlay','接管车间','go','ui primary'),'missionPanel')
+ case 'rRank':return missionRanking(selectedMission)
+ case 'rPlay':return playStation(selectedMission)
+ case 'rReplay':return playStation(selectedMission,revival.best[selectedMission.level])
+ case 'rWatch':return playStation(selectedMission,missionRows[i])
+ case 'rMap':return campaignMap(g?.o||selectedMission)
+ case 'rNext':return campaignMap(nextLevel(g.o)||g.o)
+ case 'rPort':{const p=g.o.goals[i];view.center(p.port,Math.max(1,view.z));return say(chapters[g.o.chapter][2],cellName(p.port,g.o)+' 收货 · '+targetLine(g.o,p)+' × '+p.count)}
  case 'close':return closePanel()
  case 'back':return backAction?action(backAction):closePanel()
  case 'sound':settings.muted=!settings.muted;sound.adjust();save();return homeButtons()
@@ -663,7 +767,8 @@ function action(value){
   return
  }
  case 'gameMenu':return showMenu()
- case 'return':if(g.phase==='run')return confirmPanel('返回首页将停止本次正式生产。','leave','返回首页');return backHome()
+ case 'return':if(g.o.goals)return g.phase==='run'?confirmPanel('返回站点会结束当前生产，保留布局。','rMap','返回站点'):campaignMap(g.o)
+  if(g.phase==='run')return confirmPanel('返回首页将停止本次正式生产。','leave','返回首页');return backHome()
  case 'leave':return backHome()
  case 'guide':return showGuide()
  case 'parts':return showParts()
@@ -698,9 +803,9 @@ function action(value){
  case 'redo':return undo(true)
  case 'save':return toast(demo(g.o)?'独立示范车间不会写入个人草稿。':draft()?'布局已保存':'此布局无法保存')
  case 'reset':case 'clear':return confirmPanel('现有设备将被替换，可用撤销恢复。',act+'Now',act==='clear'?'清空车间':'复位布局')
- case 'clearNow':closePanel();return commit(emptyLayout(g.o))
+ case 'clearNow':closePanel();return commit(g.o.goals?unpack(g.o,[...g.o.fixed,...g.o.exits.map(j=>[j,'out',0])]):emptyLayout(g.o))
  case 'resetNow':{
-  closePanel();const a=g.o.id==='complex'?complex()[1]:g.o.id==='showcase'&&g.o.title==='全厂联动'?showcase()[1]:starter(g.o,false)
+  closePanel();const a=g.o.goals?unpack(g.o,g.o.initial):g.o.id==='complex'?complex()[1]:g.o.id==='showcase'&&g.o.title==='全厂联动'?showcase()[1]:starter(g.o,false)
   return commit(validate(g.o,a)?emptyLayout(g.o):a)
  }
  case 'pause':if(g.phase==='done')return reportPanel();g.pause=!g.pause;g.still=acc;toolbox();syncPause();return
@@ -709,7 +814,7 @@ function action(value){
  case 'stats':return reportPanel(g.phase!=='done')
  case 'run':
   if(g.phase==='done')return reportPanel()
-  if(g.replay)return backHome()
+  if(g.replay)return g.o.goals?campaignMap(g.o):backHome()
   if(!edit)return confirmPanel('终止本次生产并回到试运行？','stop','停止生产')
   return g.o.mode==='sandbox'?reportPanel(true):startRun()
  case 'stop':case 'editAgain':return stopRun()
@@ -732,6 +837,7 @@ document.addEventListener('click',e=>{
 })
 let spaceDragged=false
 document.addEventListener('keydown',e=>{
+ if(!dialog.open&&!$('revival').hidden&&e.key==='Escape')return backHome()
  if(dialog.open||!game||e.altKey)return
  const k=e.key.toLowerCase()
  if(k===' '){e.preventDefault();if(!space){space=true;spaceDragged=false}return}

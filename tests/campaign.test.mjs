@@ -54,6 +54,7 @@ test('无源、改动固定站、未通过质检、超预算或伪造分数均�
  const b=findLevel('05-04'),original=unpack(b,data[b.level].solution)
  assert(!replay({...b,goals:b.goals.map(g=>({...g,via:['bridge']}))},original).pass)
  assert(!replay({...b,goals:b.goals.map(g=>({...g,port:-1}))},original).pass)
+ assert(!replay({...b,goals:b.goals.map(g=>({...g,from:'npc'}))},original).pass)
  const slow=replay({...o,stars:{...o.stars,tick:1}},a)
  assert(slow.pass&&slow.stars===2)
 })

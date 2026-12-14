@@ -17,7 +17,7 @@
   "checks": [
     {
       "id": "01-01",
-      "fingerprint": "8615b9972205803459bf76397aa5206baece2d96ac54973a9883c054a9d6468d",
+      "fingerprint": "99aa3e61d8f2e5c2a24869a3c8ed314fbf347710a24bd905237cb40b4a623bf5",
       "stars": 3,
       "units": 3,
       "ticks": 202,
@@ -26,7 +26,7 @@
     },
     {
       "id": "01-02",
-      "fingerprint": "3de4a092a83081d524fec422d4c53f95f8b01011c53eaaee3436d3336c565c0c",
+      "fingerprint": "5680e6ad5bc312a3a47676f524b98cc146a64d11456781b817fcd90141934e58",
       "stars": 3,
       "units": 3,
       "ticks": 211,
@@ -35,7 +35,7 @@
     },
     {
       "id": "01-03",
-      "fingerprint": "0f0c286076d1206d53540101dacfc9924a84693e73be91a2c8cd0a4d9def9333",
+      "fingerprint": "d6c8ad773abd42413b7e37bce97dedc49b818d2181158c00f7c66228b01243bf",
       "stars": 3,
       "units": 2,
       "ticks": 216,
@@ -44,7 +44,7 @@
     },
     {
       "id": "01-04",
-      "fingerprint": "82dbf9a5a652e5bfd8e4d1a7e71699cbc6833047026c768bfdc942aa27db0771",
+      "fingerprint": "8dc71e5165562dbb28a48f455403e9348ea939b0072ae0c5d60bb9717e1ec102",
       "stars": 3,
       "units": 5,
       "ticks": 349,
@@ -53,7 +53,7 @@
     },
     {
       "id": "01-05",
-      "fingerprint": "081e80b6ffc304b0b84f2267390a3d24d873f577e79e8f44b3b83f083b6d0c79",
+      "fingerprint": "82776cb653866e093c0295b31242b90f890f92d9207c9c3fe0570b20770858af",
       "stars": 3,
       "units": 4,
       "ticks": 320,
@@ -62,7 +62,7 @@
     },
     {
       "id": "01-06",
-      "fingerprint": "b498bd80e2297588f163a8bd2a7fb10d9c1ccea6fe8c8414c74bf48db21f1f91",
+      "fingerprint": "310c95350b37f97f6940d7ff9384f4b4fe03d7cf7a1987c75c2a4f40b08c98ba",
       "stars": 3,
       "units": 5,
       "ticks": 358,
@@ -71,7 +71,7 @@
     },
     {
       "id": "01-07",
-      "fingerprint": "6b6b393f12f9a30118618f30bfc84239489f406deae1dec7069b821a61ff2a0f",
+      "fingerprint": "4504b763ef3f38de5e8c25b5fce8eeb88ca9899646a2d624632f3455f778a973",
       "stars": 3,
       "units": 7,
       "ticks": 291,
@@ -80,7 +80,7 @@
     },
     {
       "id": "01-08",
-      "fingerprint": "e53487056fda418a14087a52786fa3b25961beabc6d157396c5baf5c5415402c",
+      "fingerprint": "15de9d23dc180c1196110929b03ccfb25783215c250c881d254997177c2dc9a6",
       "stars": 3,
       "units": 6,
       "ticks": 364,
@@ -89,7 +89,7 @@
     },
     {
       "id": "01-09",
-      "fingerprint": "01471257b5d52071bada45c21417ec2d5db79d09c3ae7b47c4420f176044656a",
+      "fingerprint": "739ac1e37fadd33a60665757f21dab0a6afcc2c4def653a9e4a5ec8da548a8c7",
       "stars": 3,
       "units": 9,
       "ticks": 744,
@@ -98,7 +98,7 @@
     },
     {
       "id": "01-10",
-      "fingerprint": "1e38b70d71382d054782da2a948e7456bd355d3c81c86cb13403150267ea68dc",
+      "fingerprint": "c9e54162b192b848b45966c1fa99f70bb40f976013d7ba50629304ad1c99d322",
       "stars": 3,
       "units": 11,
       "ticks": 442,
@@ -107,7 +107,7 @@
     },
     {
       "id": "01-X",
-      "fingerprint": "1368329c3dee8badf5b80f2594534a65b3c0f4496b122a115819f9fb6c6ff7f7",
+      "fingerprint": "9ba620ef10080e619ed6ebaa4e8a3b65f44f9a97a5d6d78a21a404c7789059f1",
       "stars": 3,
       "units": 6,
       "ticks": 369,
@@ -116,7 +116,7 @@
     },
     {
       "id": "02-01",
-      "fingerprint": "87bd01642024ed864449c919f1d770593a71c153a75ed8b6384e213a1616ca47",
+      "fingerprint": "3bb3dd0b4e09fdb890ef6879c0794fd36897bb13bd23f545adb92f05cb982a21",
       "stars": 3,
       "units": 4,
       "ticks": 318,
@@ -125,7 +125,7 @@
     },
     {
       "id": "02-02",
-      "fingerprint": "823d042cc28b9ae3912838edebd3ee8720f43d60a173b50a4bd5e9a576cd4ed2",
+      "fingerprint": "7364943616c2eff02b813fae6b967911e7720aa4ae16e0f82aaef0357cd3fd85",
       "stars": 3,
       "units": 4,
       "ticks": 298,
@@ -134,7 +134,7 @@
     },
     {
       "id": "02-03",
-      "fingerprint": "85177bb23c201259659c06c132c4cf2e9f646246651bc17822dc427ca26a1f2d",
+      "fingerprint": "fa46dc06e5145a4c8f1ddb8702b3ff19745d0dd72a9ea6cc53ff802cdbda2869",
       "stars": 3,
       "units": 7,
       "ticks": 447,
@@ -143,7 +143,7 @@
     },
     {
       "id": "02-04",
-      "fingerprint": "386e7fb82a13fc525ed4543eeeb3b71f007754f647a76183a5700d72b3c24797",
+      "fingerprint": "7051ea203cb7daf0b4d4e9c61d3b8c11f1520519a11af12afc36d301a494f314",
       "stars": 3,
       "units": 6,
       "ticks": 404,
@@ -152,7 +152,7 @@
     },
     {
       "id": "02-05",
-      "fingerprint": "fdf7d9fe99ba06c7eb69d8301be87082d974838052cda7682f7742ba82fe70a1",
+      "fingerprint": "2f38e38fc08eafc7e2f103f22ed0367bc480d7a98b509415fbf421106f179ee9",
       "stars": 3,
       "units": 14,
       "ticks": 823,
@@ -161,7 +161,7 @@
     },
     {
       "id": "02-06",
-      "fingerprint": "2e2f2f0e8d7f8a98b16134ce82f1a3e1ee8dccb173f438aca989b226ef5ab3fc",
+      "fingerprint": "53ee47965c78287086298b09cb492498f3a1c70503b511af1daf6d37fdc887a3",
       "stars": 3,
       "units": 5,
       "ticks": 364,
@@ -170,7 +170,7 @@
     },
     {
       "id": "02-07",
-      "fingerprint": "b1d07badfb85a481ec155f1c3780063948f64716d9623bf7f3f1e723e97a71b5",
+      "fingerprint": "9294b7ad66c77e68a6a305aaf7d0b5752fcdd874cc3d0962fce69b8f55964fb5",
       "stars": 3,
       "units": 9,
       "ticks": 885,
@@ -179,7 +179,7 @@
     },
     {
       "id": "02-08",
-      "fingerprint": "e345c0b7561d6ab285a9b5aab0e591dda3beb98664110420594d6f2680a4da30",
+      "fingerprint": "dc4bd8fee7890f48afd670db90c72b7771fe04eb5dc4d270af87e795a73f94a3",
       "stars": 3,
       "units": 9,
       "ticks": 349,
@@ -188,7 +188,7 @@
     },
     {
       "id": "02-09",
-      "fingerprint": "1e184f3df214d5cd985adf9c0a72a4b5936a1572926531bc4a9a60f4b6763ba5",
+      "fingerprint": "a91a0cbf6402fb098ef299f662565a024ba8ab93cb68f3fe1c5d0a1ba2b94c77",
       "stars": 3,
       "units": 9,
       "ticks": 471,
@@ -197,7 +197,7 @@
     },
     {
       "id": "02-10",
-      "fingerprint": "f26133d4052d0eb9aa26d5f08577e61ae8a7c0755d894bf279a65bdd2633ae7a",
+      "fingerprint": "b955b6e05efa974cc5c9641d8f25e0ee273a23a033b421a8bdbd6009e0df8256",
       "stars": 3,
       "units": 20,
       "ticks": 843,
@@ -206,7 +206,7 @@
     },
     {
       "id": "02-X",
-      "fingerprint": "4aa9d1beea3124ca0973d9b420db5a5ed373876554377ff5a6772df68c3a9f87",
+      "fingerprint": "1782b7eec2ac87459d9bcad786aafab90abb4c0f8794aad4e1c1df9103b6f0f5",
       "stars": 3,
       "units": 6,
       "ticks": 359,
@@ -215,7 +215,7 @@
     },
     {
       "id": "03-01",
-      "fingerprint": "e509de9ef96944f9c87f74ca9ad11202e176843337c7631ae472a61769b48089",
+      "fingerprint": "168999d930ca4cf2ec3ff5684a71f072de6a9fb851c5b8202cd89575877fbe67",
       "stars": 3,
       "units": 5,
       "ticks": 376,
@@ -224,7 +224,7 @@
     },
     {
       "id": "03-02",
-      "fingerprint": "d15e8a2144e7e0f0af755f4ebad08baa7885aa746f1dfd6e7e6862e68f8500c4",
+      "fingerprint": "3291460bc9aea6e1cd440126c4d118acdd57154130610467550a0e84092d773a",
       "stars": 3,
       "units": 5,
       "ticks": 340,
@@ -233,7 +233,7 @@
     },
     {
       "id": "03-03",
-      "fingerprint": "1e25106725385393114985112b8b8323aace171cedf35e8075f680b6fc24247b",
+      "fingerprint": "8a441639aa18a119d16be406aacb9d55af12846f6802386c34a3116c1a97269d",
       "stars": 3,
       "units": 5,
       "ticks": 389,
@@ -242,7 +242,7 @@
     },
     {
       "id": "03-04",
-      "fingerprint": "f3edd1596bce415bd81f685be875af85f459160b94522b4a5e8e0b21e36113d7",
+      "fingerprint": "ab84ba095a318110dd8c1112267d59b1020aa286c21314c8da4a688f15efdd8d",
       "stars": 3,
       "units": 9,
       "ticks": 481,
@@ -251,7 +251,7 @@
     },
     {
       "id": "03-05",
-      "fingerprint": "5aad0328dd0c52246a580e58d88b5e84b6f7a563bc83cab957d48a3ca93f8353",
+      "fingerprint": "35271d628894d52fbc6a5d11090d0aa39ee680806d9adc0b7d0989c730ff1ef8",
       "stars": 3,
       "units": 9,
       "ticks": 535,
@@ -260,7 +260,7 @@
     },
     {
       "id": "03-06",
-      "fingerprint": "c78690beb98e7ad5b8107e3209908903313b046405fade97faeeebef1ff33375",
+      "fingerprint": "8d528017a29a7c1cbea8c5f28d2f5d62f60b0cd2942333051b13491afccc5a32",
       "stars": 3,
       "units": 6,
       "ticks": 352,
@@ -269,7 +269,7 @@
     },
     {
       "id": "03-07",
-      "fingerprint": "c1530c37cebf0093da4b3cb1be730e8025c17e0e08d2ead337963a8b6dc85606",
+      "fingerprint": "cb88999f028359d0f3c9ca6af8486df0db90d8424612db4ef44336427af6365e",
       "stars": 3,
       "units": 9,
       "ticks": 544,
@@ -278,7 +278,7 @@
     },
     {
       "id": "03-08",
-      "fingerprint": "b8eefabca6e9f6eaed240c61a3f4734c496e7a3fbaaddafbfe07604ebad01042",
+      "fingerprint": "9d100edcea3a7f91e4b9261b342eb75cecab9a7c362154d10ae0a0b65095ac6e",
       "stars": 3,
       "units": 7,
       "ticks": 466,
@@ -287,7 +287,7 @@
     },
     {
       "id": "03-09",
-      "fingerprint": "64137a380150b9c6e12bd1517fe91db5ea03500af43f2882792a9bcd781e8095",
+      "fingerprint": "523b1d2185082056cc4f72aebee4092418c4fdfdd945013243fae472247e1619",
       "stars": 3,
       "units": 11,
       "ticks": 864,
@@ -296,7 +296,7 @@
     },
     {
       "id": "03-10",
-      "fingerprint": "b90f5ef1dd5ee078976b73300904775ae07617f09b0faf337774ac8c7526089b",
+      "fingerprint": "79c8de9f0473ea00eb3f86fd3ed39a5b9f5a26f811b1523699419bd88fef326b",
       "stars": 3,
       "units": 14,
       "ticks": 944,
@@ -305,7 +305,7 @@
     },
     {
       "id": "03-X",
-      "fingerprint": "63fb665902891b59025a733aa4aa6c60ee9c3d21f990cd02f8382b75fe60f8b4",
+      "fingerprint": "2594684afb74cea2ec0d415a696db876ae521453ce38cdcd09c57437c283f010",
       "stars": 3,
       "units": 8,
       "ticks": 538,
@@ -314,7 +314,7 @@
     },
     {
       "id": "04-01",
-      "fingerprint": "7335dfcb49137a2c6f902b815ff9d3b017d28c7287e0e457fd8c626bf6110fbe",
+      "fingerprint": "b5dc235c75bb6e505aa5a035e86d8f1430f14e1e10ad7a4462f8085f72195177",
       "stars": 3,
       "units": 6,
       "ticks": 336,
@@ -323,7 +323,7 @@
     },
     {
       "id": "04-02",
-      "fingerprint": "67980c080994afb6886a5015941e78ffd014e82f1d1c9beec96439ac412f9449",
+      "fingerprint": "073951703caa84165e3e5b9257d8c3e0ea2a4adc77e6b87e6393a31806a1f9a9",
       "stars": 3,
       "units": 6,
       "ticks": 455,
@@ -332,7 +332,7 @@
     },
     {
       "id": "04-03",
-      "fingerprint": "a9c323d6ca42cd1048e6128524c467257aedb268bc7090c7935517d8a9d4b734",
+      "fingerprint": "569c3725c55523e877af0bd1557609b71b9510fc62b74ed4123af5af3c983e8c",
       "stars": 3,
       "units": 9,
       "ticks": 555,
@@ -341,7 +341,7 @@
     },
     {
       "id": "04-04",
-      "fingerprint": "d6e32241fb9531f2d16596ccfe5f207f5587921e658f0fc70b49f16d1e8db3bb",
+      "fingerprint": "5338e067c3bea8e0b6cee84802a10980621455ff96f442fa29c768d1b416157e",
       "stars": 3,
       "units": 11,
       "ticks": 607,
@@ -350,7 +350,7 @@
     },
     {
       "id": "04-05",
-      "fingerprint": "f5136b9648da0b9528d7aad56267637ee0b30022b74d134f53e54a9d22ce8ad7",
+      "fingerprint": "aa3cc4f84da546a576e43dc8b1eafebae7b1fc4c7bcfa7e7d8e72cf1cfaf1b64",
       "stars": 3,
       "units": 11,
       "ticks": 344,
@@ -359,7 +359,7 @@
     },
     {
       "id": "04-06",
-      "fingerprint": "909d988035aa581534afe2a4dcd82a2fdb660272f6a47222250ca011bd84748d",
+      "fingerprint": "49f1fcfcc6cb31023b47d2793350820c45880064963b5835a593325d07b3d6c0",
       "stars": 3,
       "units": 11,
       "ticks": 987,
@@ -368,7 +368,7 @@
     },
     {
       "id": "04-07",
-      "fingerprint": "63ec8e1a82e210fba35afe25f113cc76e41bab9dbe0a43f94aedc994c2cf9826",
+      "fingerprint": "d233f725483c1b38dcd165c88b74555f08f75283386f08bfed1166a6414039a2",
       "stars": 3,
       "units": 7,
       "ticks": 371,
@@ -377,7 +377,7 @@
     },
     {
       "id": "04-08",
-      "fingerprint": "416bc9eb5d79d9bb22ebdaa1c8552116179eac1a44408fbf04a79969858bc21b",
+      "fingerprint": "fa57a91896c20d7e31669122ece71044e6ada8f1ef1ec5172ad78e216da05fd1",
       "stars": 3,
       "units": 19,
       "ticks": 1329,
@@ -386,7 +386,7 @@
     },
     {
       "id": "04-09",
-      "fingerprint": "3b9211255d73b9c8469eac9483afd2dafc5e15b47f25bcfcafff9a8e315b1d29",
+      "fingerprint": "f00371e905e0def334c8fbbe47fdfa3d5f2a8caf3bcce4b6f7f6012e10812674",
       "stars": 3,
       "units": 13,
       "ticks": 508,
@@ -395,7 +395,7 @@
     },
     {
       "id": "04-10",
-      "fingerprint": "95db75734c3a7c283e7115666ee0cbae7970526fba27fb9f5bc5b36a670bcf67",
+      "fingerprint": "6fcd1a4c928ab0c7997dafc89ee6f17d97d5df3eb26dcf6e10ac507c9c148d2b",
       "stars": 3,
       "units": 30,
       "ticks": 829,
@@ -404,7 +404,7 @@
     },
     {
       "id": "04-X",
-      "fingerprint": "3582c8fccabcb09e8e33d7888307f3fc4df52e274cd44ea72da5222941c6c26c",
+      "fingerprint": "2d7b97f8d5f9a6c74bfa9cf0d6f88be1e67bbe0426bdd6c179dc8f97d115ddc0",
       "stars": 3,
       "units": 13,
       "ticks": 600,
@@ -413,7 +413,7 @@
     },
     {
       "id": "05-01",
-      "fingerprint": "4eb4d5eb724aece75eb022ca8f5e84266bc08f859a617a499a80382b26ab29d3",
+      "fingerprint": "7235ee8c178e90e6ab1dcede7fbb2000f3840ea44db52e7018aba4d0d0109c1d",
       "stars": 3,
       "units": 8,
       "ticks": 399,
@@ -422,7 +422,7 @@
     },
     {
       "id": "05-02",
-      "fingerprint": "86d8be1277ed29bb44ceb1b13f470f88a76251ca8371821345079627d32daa14",
+      "fingerprint": "337590067f8f12441ee49d7b344e1e0352a7a1e0c8edcb466d81e93825406378",
       "stars": 3,
       "units": 7,
       "ticks": 402,
@@ -431,7 +431,7 @@
     },
     {
       "id": "05-03",
-      "fingerprint": "187ddd0e80ccb8884014e3e7b70cc3da52bd10856a50eb66ee8d9f2f1b04ee4c",
+      "fingerprint": "352f4d2e011a2940899f11e2633247ac655bc9e6801d55069b82336128b31e86",
       "stars": 3,
       "units": 11,
       "ticks": 558,
@@ -440,7 +440,7 @@
     },
     {
       "id": "05-04",
-      "fingerprint": "738eed7ea06c352a7a31f3fea7c6b79b2979b9f7ba3112e23fba9dc451f651da",
+      "fingerprint": "952bbc6fae40e53b59a87f42981d87a27407f6bcc08a004fbf46dc91a7e95e2a",
       "stars": 3,
       "units": 8,
       "ticks": 467,
@@ -449,7 +449,7 @@
     },
     {
       "id": "05-05",
-      "fingerprint": "b50e0c52f116f99ecab93c7f6a3688930e46ef6e85a1b95e863a124f9c354dcc",
+      "fingerprint": "0c86ffe3e82a46fc5a45e0c008596fd1bc0b9c3861a1bd5788967cf88408e383",
       "stars": 3,
       "units": 8,
       "ticks": 626,
@@ -458,7 +458,7 @@
     },
     {
       "id": "05-06",
-      "fingerprint": "eb1d66542cbd7418370c525af31b5c42ff1fd61ff6a3348bef144e0c5daa80d1",
+      "fingerprint": "a1c7e396a25f7ee8b92369614bc17e1ebe3c91572e1187a72bb4aa8e83215e39",
       "stars": 3,
       "units": 13,
       "ticks": 702,
@@ -467,7 +467,7 @@
     },
     {
       "id": "05-07",
-      "fingerprint": "20a8814a05e12fb054e6fcfa66c9730f8d749451f5b48520586f7e6409803074",
+      "fingerprint": "6ec5cbe271c12f63b5a31811b7b3db891884c1925ea19f41db48e619911a0d08",
       "stars": 3,
       "units": 8,
       "ticks": 604,
@@ -476,7 +476,7 @@
     },
     {
       "id": "05-08",
-      "fingerprint": "d7c0782856ff96a8712980f16ac9d0b6687508bb61a742a46eb77556c7efce91",
+      "fingerprint": "2ab0c5d02bb0bc98ed1ac163f99b99623c209ad7be6446ec1a168f0774939e9d",
       "stars": 3,
       "units": 13,
       "ticks": 1055,
@@ -485,7 +485,7 @@
     },
     {
       "id": "05-09",
-      "fingerprint": "69f586d3562e5e4e73b3e21c505a27a1f59247bbcb8bc7c9e4cd59e14fb36ab4",
+      "fingerprint": "086beac5dd7f20040d1d9323b4a9d636d3efb6ad03cbdf7cdf41fe23f98022f9",
       "stars": 3,
       "units": 13,
       "ticks": 904,
@@ -494,7 +494,7 @@
     },
     {
       "id": "05-10",
-      "fingerprint": "fdb6838a75230a719aefc132d7d2bb746469ba6994e30cd813427054464fe632",
+      "fingerprint": "07656e3dbc2763614ba737df19748cc0aba655dc6a3186e4cb81fb7ebfe0f76a",
       "stars": 3,
       "units": 26,
       "ticks": 823,
@@ -503,7 +503,7 @@
     },
     {
       "id": "05-X",
-      "fingerprint": "5314da27a160689430ad0ae48d64b18edc48a8d94ba8e81ac310b70286e84f3b",
+      "fingerprint": "393fc7c9b2cb9b99a517d1734cb1a53c25493cd97d1b35f7d656cbc8806571ba",
       "stars": 3,
       "units": 9,
       "ticks": 585,
@@ -512,7 +512,7 @@
     },
     {
       "id": "06-01",
-      "fingerprint": "f1cfe9fd28cc2097a414d6b6cc181d4da6dd1e8f326c1b23e92639fbfd7808a3",
+      "fingerprint": "5e72a7e9232d4ac22cdd28028f6dd5c6805ae703e4cee2e64b8be30edcbf3b03",
       "stars": 3,
       "units": 19,
       "ticks": 754,
@@ -521,7 +521,7 @@
     },
     {
       "id": "06-02",
-      "fingerprint": "fc5ada90a1cd3738510b0bdf5575b2d6768bec304a1554b2bfa8fe97ad1e656d",
+      "fingerprint": "cf3b3e1adebaefef5a60546e1e0bce4a2f72933d104a995bad6dcb19f8e5a8f1",
       "stars": 3,
       "units": 14,
       "ticks": 968,
@@ -530,7 +530,7 @@
     },
     {
       "id": "06-03",
-      "fingerprint": "07adcb65a530f82d6f6673b55e3d14acd87dcbf1f351cbfce9aad4c46ef27ce5",
+      "fingerprint": "1ea8452e1967422c1b06ef4f02f56856630b7dd4ad1e586c0e27d75d4f0191d9",
       "stars": 3,
       "units": 19,
       "ticks": 768,
@@ -539,7 +539,7 @@
     },
     {
       "id": "06-04",
-      "fingerprint": "e195cee0727523809bc1a74d23c4b1d85ed2b17329d450403ce384c17328f031",
+      "fingerprint": "69a48f917f77e61d1b7e1f616ee2dabf51cff7ea762461080b99c5dcbc08e364",
       "stars": 3,
       "units": 20,
       "ticks": 926,
@@ -548,7 +548,7 @@
     },
     {
       "id": "06-05",
-      "fingerprint": "d0dc23001aa0645fc03b6d7211f7b9d4e1747733f687716644bf5bf4135c8522",
+      "fingerprint": "534b1ba0f2f6c13f00ef821aaff65cde73329b9b7e8445281046ab28dc150460",
       "stars": 3,
       "units": 19,
       "ticks": 724,
@@ -557,7 +557,7 @@
     },
     {
       "id": "06-06",
-      "fingerprint": "ed2e600d17bad7e17ad6a1d40e83f242c6d6d07920bb5c4d3ed8c6574cac1a35",
+      "fingerprint": "cc57ac2683a4b8e9630ec2e2b14f56340162c33c6d70ceab7e79f823d7188506",
       "stars": 3,
       "units": 18,
       "ticks": 1679,
@@ -566,7 +566,7 @@
     },
     {
       "id": "06-07",
-      "fingerprint": "052df4239e9f669f5acfcb9315f5c0110a183e0d3f03720fd0ff78be3a858e8a",
+      "fingerprint": "4f623bcee94c266032aad58510c5dc353c2fbc4445a1336c4e23c7558f5b3635",
       "stars": 3,
       "units": 20,
       "ticks": 965,
@@ -575,7 +575,7 @@
     },
     {
       "id": "06-08",
-      "fingerprint": "39d2ad496cb76acc5f25be89b3c6d9e76a53750625f7d5aafd5c21be9aa56216",
+      "fingerprint": "8ba81b3f0784e9d2c2846a11789b8b7424485c0ee79229c44c84cdb27a0f274e",
       "stars": 3,
       "units": 22,
       "ticks": 743,
@@ -584,7 +584,7 @@
     },
     {
       "id": "06-09",
-      "fingerprint": "df2b9f4cd2e747327a65611664df8c4283174c4d5d77397a858a24aa9a77dd78",
+      "fingerprint": "16ddf644f5fc571f6ac15d53f60e2cded14eb6998443ed6b3e2d9022d475b561",
       "stars": 3,
       "units": 30,
       "ticks": 898,
@@ -593,7 +593,7 @@
     },
     {
       "id": "06-10",
-      "fingerprint": "a2d08c4d7882acd489c1f2b8eb097c0381a3ffbea88244076e0c3f1fc04d95be",
+      "fingerprint": "f2fd184e04cdb1791cf933e8396bcf487cd4e7875b8d981f1cfeaaeb4a963b58",
       "stars": 3,
       "units": 30,
       "ticks": 2177,
@@ -602,7 +602,7 @@
     },
     {
       "id": "06-X",
-      "fingerprint": "0dead0f382e85e7e37ad7d205467916cda8f6edc885fee95ec01b274ae79186e",
+      "fingerprint": "e690403664c701c8cc4cf3a2ca5194e440c5f05bf6b28cb13a5aa65b2881989c",
       "stars": 3,
       "units": 30,
       "ticks": 804,

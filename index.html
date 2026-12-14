@@ -6,6 +6,7 @@
 <title>人类补完公司 · HUMAN COMPLETION INC.</title>
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/game.css">
+<link rel="stylesheet" href="./src/revival.css">
 <script defer src="./game.js"></script>
 </head>
 <body>
@@ -20,10 +21,12 @@
 <button class="comms" id="comms" data-action="staff"></button>
 <footer id="version"></footer>
 </main>
+<main id="revival" aria-label="人类复兴计划" hidden></main>
 <main id="factory" hidden>
 <header id="hud"></header>
 <div id="stage">
 <canvas id="world" aria-label="工厂建造网格"></canvas>
+<div class="missionAlerts" id="missionAlerts" hidden></div>
 <div id="boardTools"></div>
 <button id="message" data-action="dismiss" title="关闭通讯" aria-label="关闭管理员通讯" hidden></button>
 <div id="tooltip" hidden></div>

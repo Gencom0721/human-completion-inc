@@ -1,7 +1,7 @@
 import {machines,products,traits,dirs,gapAt,HZ} from './data.js'
 import {route} from './sim.js'
 import {Camera,W,H} from './camera.js'
-import {CW,CH,usable,zoneAt,district,adjacent} from './world.js'
+import {CW,CH,usable,zoneAt,district,adjacent,cellName} from './world.js'
 import {rect,sprite,lamp,cargo,drawMachine,steam} from './motion.js'
 const clear='#081421',gold='#ffc85e',mint='#78f3c8',red='#ff795f',blue='#83cbf2'
 function label(c,str,x,y,size,color,bg=true){
@@ -311,6 +311,23 @@ export class FactoryView extends Camera {
        for(const i of n.adj){const [u,v]=this.pos(i);rect(c,l===4?'#f8c44050':'#ac87ec55',u-W/2,v-H/2,W,H)}
        label(c,l===4?'加速':traits[n.p.trait][0],x,y-8,17,gold)
      }
+    }
+   }
+   if(o.goals&&!g.focusMode){
+    for(const [i] of o.fixed){
+     const [x,y]=this.pos(i)
+     for(const dx of [-36,36]){rect(c,'#14202e',x+dx-5,y+17,10,10);rect(c,gold,x+dx-3,y+19,6,6)}
+    }
+    for(const [idx,goal] of o.goals.entries()){
+     const [x,y]=this.pos(goal.port),done=s.progress[idx]>=goal.count
+     label(c,cellName(goal.port,o),x,y+13,global?26:17,done?mint:gold)
+    }
+    if(g.phase==='edit')for(const i of o.guideTiles){
+     if(s.nodes[i])continue
+     const [x,y]=this.pos(i);rect(c,'#f6ac334a',x-43,y-30,86,60)
+     c.setLineDash([9,5]);c.lineWidth=3;c.strokeStyle=gold;c.strokeRect(x-40,y-28,80,56);c.setLineDash([])
+     label(c,'＋',x,y-7+3*Math.sin(now*.005),28,gold,false)
+     label(c,'补位',x,y+16,15,gold,false)
     }
    }
    if(this.mode!=='global'&&!g.focusMode&&g.gap&&!s.nodes[gapAt(o)]&&g.phase==='edit'){
