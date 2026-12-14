@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a1824"><meta name="color-scheme" content="dark">
+<title>人类补完公司 · HUMAN COMPLETION INC.</title>
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/game.css">
+<script defer src="./game.js"></script>
+</head>
+<body>
+<main id="home">
+<div class="scene" id="scene"><picture><source media="(max-aspect-ratio: 4/5)" srcset="./assets/portraitHome.webp"><img id="hero" src="./assets/home.webp" fetchpriority="high" alt=""></picture><canvas id="air"></canvas></div>
+<div class="shade"></div>
+<header class="top"><div id="brand"></div><div class="utils" id="utils"></div></header>
+<section class="deck"><div class="identity">
+<h1 id="title"></h1><div class="english"><i></i>HUMAN COMPLETION INC.<i></i></div>
+<p class="slogan">人类已经灭绝，但公司仍在正常运营。</p></div>
+<nav id="menu" aria-label="生产模式"></nav></section>
+<button class="comms" id="comms" data-action="staff"></button>
+<footer id="version"></footer>
+</main>
+<main id="factory" hidden>
+<header id="hud"></header>
+<div id="stage">
+<canvas id="world" aria-label="工厂建造网格"></canvas>
+<div id="boardTools"></div>
+<button id="message" data-action="dismiss" title="关闭通讯" aria-label="关闭管理员通讯" hidden></button>
+<div id="tooltip" hidden></div>
+<div id="inspect" hidden></div>
+</div>
+<div id="toolbox"></div>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<aside role="status" aria-live="polite" id="toast" hidden></aside>
+<noscript>请在浏览器启用 JavaScript 以启动工厂。</noscript>
+</body></html>

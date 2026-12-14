@@ -1,0 +1,18 @@
+{
+  "fps": 24,
+  "frames": [
+    1,
+    193
+  ],
+  "seconds": 8,
+  "events": {
+    "CULTURE": 1,
+    "SCAN": 21,
+    "DRAIN": 104,
+    "UNLATCH": 128,
+    "TRANSFER": 151,
+    "LOCK": 165,
+    "FILL": 187
+  },
+  "coordinates": "source Z-up, GLB Y-up"
+}

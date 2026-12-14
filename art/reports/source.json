@@ -1,0 +1,29 @@
+{
+  "authoring_objects": 648,
+  "rig_nodes": [
+    "HC07",
+    "Chassis",
+    "GlassDoor",
+    "Crown",
+    "Fluid",
+    "Platform",
+    "Scanner",
+    "Indicator",
+    "PistonLeft",
+    "PistonRight",
+    "AirStream0",
+    "AirStream1",
+    "AirStream2",
+    "Fan",
+    "Passenger",
+    "KneeL",
+    "ShoulderL",
+    "ForearmL",
+    "KneeR",
+    "ShoulderR",
+    "ForearmR",
+    "Head"
+  ],
+  "material_batches": 71,
+  "glb_bytes": 5277960
+}
